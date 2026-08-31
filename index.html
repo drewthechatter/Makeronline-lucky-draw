@@ -149,8 +149,8 @@
             <button onclick="logSpin(30, '30 Coins')">+30 Coins</button>
             <button onclick="logSpin(50, '50 Coins')">+50 Coins</button>
             <button onclick="logSpin(100, '100 Coins')">+100 Coins</button>
-            <button onclick="logSpin(0, 'S1 Combo')">S1 Combo</button>
-            <button onclick="logSpin(0, 'K3 Max Combo')">K3 Max Combo</button>
+            <button onclick="logSpin(12500, 'S1 Combo')">S1 Combo (+12.5k)</button>
+            <button onclick="logSpin(11000, 'K3 Max Combo')">K3 Max (+11k)</button>
         </div>
     </div>
 
@@ -188,9 +188,14 @@
     }
 
     const pointValues = {
-        'Try Again': 0, '2 Coins': 2, '10 Coins': 10,
-        '30 Coins': 30, '50 Coins': 50, '100 Coins': 100,
-        'S1 Combo': 0, 'K3 Max Combo': 0
+        'Try Again': 0, 
+        '2 Coins': 2, 
+        '10 Coins': 10,
+        '30 Coins': 30, 
+        '50 Coins': 50, 
+        '100 Coins': 100,
+        'S1 Combo': 12500, 
+        'K3 Max Combo': 11000
     };
 
     let history = JSON.parse(localStorage.getItem('wheel_history')) || [];
