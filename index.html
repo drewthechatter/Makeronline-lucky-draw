@@ -174,16 +174,18 @@
 </div>
 
 <script>
-    const emptyData = {
-        'Try Again': 0,
-        '2 Coins': 0,
-        '10 Coins': 0,
-        '30 Coins': 0,
-        '50 Coins': 0,
-        '100 Coins': 0,
-        'S1 Combo': 0,
-        'K3 Max Combo': 0
-    };
+    function getCleanData() {
+        return {
+            'Try Again': 0,
+            '2 Coins': 0,
+            '10 Coins': 0,
+            '30 Coins': 0,
+            '50 Coins': 0,
+            '100 Coins': 0,
+            'S1 Combo': 0,
+            'K3 Max Combo': 0
+        };
+    }
 
     const pointValues = {
         'Try Again': 0, '2 Coins': 2, '10 Coins': 10,
@@ -192,7 +194,7 @@
     };
 
     let history = JSON.parse(localStorage.getItem('wheel_history')) || [];
-    let counts = JSON.parse(localStorage.getItem('wheel_counts')) || {...emptyData};
+    let counts = JSON.parse(localStorage.getItem('wheel_counts')) || getCleanData();
 
     function save() {
         localStorage.setItem('wheel_history', JSON.stringify(history));
@@ -224,7 +226,7 @@
 
     function resetData() {
         if (confirm("Reset dataset back to 0 spins?")) {
-            counts = {...emptyData};
+            counts = getCleanData();
             history = [];
             save();
             updateUI();
@@ -268,14 +270,6 @@
             `;
             tbody.appendChild(tr);
         }
-    }
-
-    // Force clear saved history on first open if replacing old file
-    if (!localStorage.getItem('wheel_v2_reset')) {
-        localStorage.setItem('wheel_v2_reset', 'true');
-        counts = {...emptyData};
-        history = [];
-        save();
     }
 
     updateUI();
